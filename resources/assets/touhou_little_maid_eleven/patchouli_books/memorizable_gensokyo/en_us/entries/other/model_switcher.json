@@ -1,0 +1,17 @@
+{
+  "sortnum": 10,
+  "name": "patchouli.touhou_little_maid_eleven.book.entries.other.model_switcher.name",
+  "icon": "touhou_little_maid_eleven:model_switcher",
+  "category": "touhou_little_maid_eleven:other",
+  "pages": [
+    {
+      "type": "spotlight",
+      "item": "touhou_little_maid_eleven:model_switcher",
+      "text": "patchouli.touhou_little_maid_eleven.book.entries.other.model_switcher.pages.0.text"
+    },
+    {
+      "type": "text",
+      "text": "patchouli.touhou_little_maid_eleven.book.entries.other.model_switcher.pages.1.text"
+    }
+  ]
+}

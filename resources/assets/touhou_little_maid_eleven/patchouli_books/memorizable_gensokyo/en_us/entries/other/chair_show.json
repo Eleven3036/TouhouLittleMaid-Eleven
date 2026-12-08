@@ -1,0 +1,17 @@
+{
+  "sortnum": 2,
+  "name": "patchouli.touhou_little_maid_eleven.book.entries.other.chair_show.name",
+  "icon": "touhou_little_maid_eleven:chair_show",
+  "category": "touhou_little_maid_eleven:other",
+  "pages": [
+    {
+      "type": "spotlight",
+      "item": "touhou_little_maid_eleven:chair_show",
+      "text": "patchouli.touhou_little_maid_eleven.book.entries.other.chair_show.pages.0.text"
+    },
+    {
+      "type": "crafting",
+      "recipe": "touhou_little_maid_eleven:chair_show"
+    }
+  ]
+}

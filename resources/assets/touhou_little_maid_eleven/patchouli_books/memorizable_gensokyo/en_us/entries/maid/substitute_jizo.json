@@ -1,0 +1,13 @@
+{
+  "sortnum": 6,
+  "name": "patchouli.touhou_little_maid_eleven.book.entries.maid.substitute_jizo.name",
+  "icon": "touhou_little_maid_eleven:substitute_jizo",
+  "category": "touhou_little_maid_eleven:maid",
+  "pages": [
+    {
+      "type": "spotlight",
+      "item": "touhou_little_maid_eleven:substitute_jizo",
+      "text": "patchouli.touhou_little_maid_eleven.book.entries.maid.substitute_jizo.pages.0.text"
+    }
+  ]
+}

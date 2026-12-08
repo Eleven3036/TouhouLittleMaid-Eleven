@@ -1,0 +1,52 @@
+package com.github.tartaricacid.touhoulittlemaid.loot;
+
+import com.github.tartaricacid.touhoulittlemaid.init.InitItems;
+import com.github.tartaricacid.touhoulittlemaid.item.ItemSmartSlab;
+import com.github.tartaricacid.touhoulittlemaid.util.IdentifierUtil;
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.core.Holder;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.functions.LootItemConditionalFunction;
+import net.minecraft.world.level.storage.loot.functions.LootItemFunction;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
+
+import java.util.Optional;
+import java.util.UUID;
+
+public class SetInitMaidOwnerFunction extends LootItemConditionalFunction {
+    public static final Identifier ID = IdentifierUtil.modLoc("set_init_maid_owner");
+    public static final MapCodec<SetInitMaidOwnerFunction> CODEC = RecordCodecBuilder.mapCodec(
+            instance -> commonFields(instance).apply(instance, SetInitMaidOwnerFunction::new)
+    );
+
+    protected SetInitMaidOwnerFunction(Optional<Holder<LootItemCondition>> predicates) {
+        super(predicates);
+    }
+
+    @Override
+    public MapCodec<? extends LootItemConditionalFunction> codec() {
+        return CODEC;
+    }
+
+    public static LootItemFunction.Builder create() {
+        return simpleBuilder(SetInitMaidOwnerFunction::new);
+    }
+
+    @Override
+    protected ItemStack run(ItemStack stack, LootContext context) {
+        if (stack.is(InitItems.SMART_SLAB_INIT.get())) {
+            Entity entity = context.getOptional(LootContextParams.THIS_ENTITY);
+            if (entity instanceof Player player) {
+                UUID uuid = player.getUUID();
+                ItemSmartSlab.setInitMaidOwner(stack, uuid);
+            }
+        }
+        return stack;
+    }
+}

@@ -1,0 +1,28 @@
+{
+    "parent":  "touhou_little_maid_eleven:maid_base/switch_task",
+    "criteria":  {
+                     "maid_event":  {
+                                        "conditions":  {
+                                                           "event":  "pickup_maid"
+                                                       },
+                                        "trigger":  "touhou_little_maid_eleven:maid_event"
+                                    }
+                 },
+    "display":  {
+                    "description":  {
+                                        "translate":  "advancements.touhou_little_maid_eleven.maid_base.pickup_maid.description"
+                                    },
+                    "icon":  {
+                                 "id":  "minecraft:saddle"
+                             },
+                    "title":  {
+                                  "translate":  "advancements.touhou_little_maid_eleven.maid_base.pickup_maid.title"
+                              }
+                },
+    "requirements":  [
+                         [
+                             "maid_event"
+                         ]
+                     ],
+    "sends_telemetry_event":  true
+}

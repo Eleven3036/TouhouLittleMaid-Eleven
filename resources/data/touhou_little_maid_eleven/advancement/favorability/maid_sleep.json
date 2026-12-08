@@ -1,0 +1,28 @@
+{
+    "parent":  "touhou_little_maid_eleven:favorability/maid_picnic_eat",
+    "criteria":  {
+                     "maid_event":  {
+                                        "conditions":  {
+                                                           "event":  "maid_sleep"
+                                                       },
+                                        "trigger":  "touhou_little_maid_eleven:maid_event"
+                                    }
+                 },
+    "display":  {
+                    "description":  {
+                                        "translate":  "advancements.touhou_little_maid_eleven.favorability.maid_sleep.description"
+                                    },
+                    "icon":  {
+                                 "id":  "touhou_little_maid_eleven:pink_maid_bed"
+                             },
+                    "title":  {
+                                  "translate":  "advancements.touhou_little_maid_eleven.favorability.maid_sleep.title"
+                              }
+                },
+    "requirements":  [
+                         [
+                             "maid_event"
+                         ]
+                     ],
+    "sends_telemetry_event":  true
+}

@@ -1,0 +1,34 @@
+{
+    "parent":  "touhou_little_maid_eleven:base/build_altar",
+    "criteria":  {
+                     "killed_entity":  {
+                                           "conditions":  {
+                                                              "entity":  {
+                                                                             "type":  "minecraft:entity_properties",
+                                                                             "entity":  "this",
+                                                                             "predicate":  {
+                                                                                               "entity_type":  "touhou_little_maid_eleven:fairy"
+                                                                                           }
+                                                                         }
+                                                          },
+                                           "trigger":  "minecraft:player_killed_entity"
+                                       }
+                 },
+    "display":  {
+                    "description":  {
+                                        "translate":  "advancements.touhou_little_maid_eleven.base.kill_maid_fairy.description"
+                                    },
+                    "icon":  {
+                                 "id":  "touhou_little_maid_eleven:fairy_spawn_egg"
+                             },
+                    "title":  {
+                                  "translate":  "advancements.touhou_little_maid_eleven.base.kill_maid_fairy.title"
+                              }
+                },
+    "requirements":  [
+                         [
+                             "killed_entity"
+                         ]
+                     ],
+    "sends_telemetry_event":  true
+}

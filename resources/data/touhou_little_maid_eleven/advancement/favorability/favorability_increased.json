@@ -1,0 +1,28 @@
+{
+    "parent":  "touhou_little_maid_eleven:favorability/maid_sit_joy",
+    "criteria":  {
+                     "maid_event":  {
+                                        "conditions":  {
+                                                           "event":  "favorability_increased"
+                                                       },
+                                        "trigger":  "touhou_little_maid_eleven:maid_event"
+                                    }
+                 },
+    "display":  {
+                    "description":  {
+                                        "translate":  "advancements.touhou_little_maid_eleven.favorability.favorability_increased.description"
+                                    },
+                    "icon":  {
+                                 "id":  "touhou_little_maid_eleven:favorability_tool_add"
+                             },
+                    "title":  {
+                                  "translate":  "advancements.touhou_little_maid_eleven.favorability.favorability_increased.title"
+                              }
+                },
+    "requirements":  [
+                         [
+                             "maid_event"
+                         ]
+                     ],
+    "sends_telemetry_event":  true
+}

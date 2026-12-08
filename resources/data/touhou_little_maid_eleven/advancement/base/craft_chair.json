@@ -1,0 +1,28 @@
+{
+    "parent":  "touhou_little_maid_eleven:base/craft_gohei",
+    "criteria":  {
+                     "craft_chair":  {
+                                         "conditions":  {
+                                                            "recipes":  "touhou_little_maid_eleven:chair"
+                                                        },
+                                         "trigger":  "minecraft:recipe_crafted"
+                                     }
+                 },
+    "display":  {
+                    "description":  {
+                                        "translate":  "advancements.touhou_little_maid_eleven.base.craft_chair.description"
+                                    },
+                    "icon":  {
+                                 "id":  "touhou_little_maid_eleven:chair"
+                             },
+                    "title":  {
+                                  "translate":  "advancements.touhou_little_maid_eleven.base.craft_chair.title"
+                              }
+                },
+    "requirements":  [
+                         [
+                             "craft_chair"
+                         ]
+                     ],
+    "sends_telemetry_event":  true
+}

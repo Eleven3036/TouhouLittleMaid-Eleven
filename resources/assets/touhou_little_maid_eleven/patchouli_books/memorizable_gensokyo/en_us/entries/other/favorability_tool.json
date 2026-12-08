@@ -1,0 +1,13 @@
+{
+  "sortnum": 10,
+  "name": "patchouli.touhou_little_maid_eleven.book.entries.other.favorability_tool.name",
+  "icon": "touhou_little_maid_eleven:favorability_tool_full",
+  "category": "touhou_little_maid_eleven:other",
+  "pages": [
+    {
+      "type": "spotlight",
+      "item": "touhou_little_maid_eleven:favorability_tool_full",
+      "text": "patchouli.touhou_little_maid_eleven.book.entries.other.favorability_tool.pages.0.text"
+    }
+  ]
+}

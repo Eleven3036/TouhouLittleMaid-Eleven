@@ -1,0 +1,31 @@
+{
+  "sortnum": 12,
+  "name": "patchouli.touhou_little_maid_eleven.book.entries.other.gomoku.name",
+  "icon": "touhou_little_maid_eleven:gomoku",
+  "category": "touhou_little_maid_eleven:other",
+  "pages": [
+    {
+      "type": "spotlight",
+      "item": "touhou_little_maid_eleven:gomoku",
+      "text": "patchouli.touhou_little_maid_eleven.book.entries.other.gomoku.pages.0.text"
+    },
+    {
+      "type": "image",
+      "images": [
+        "touhou_little_maid_eleven:textures/book/gomoku.png"
+      ]
+    },
+    {
+      "type": "altar_recipe",
+      "recipe_id": "touhou_little_maid_eleven:altar_recipe/cchess"
+    },
+    {
+      "type": "altar_recipe",
+      "recipe_id": "touhou_little_maid_eleven:altar_recipe/wchess"
+    },
+    {
+      "type": "altar_recipe",
+      "recipe_id": "touhou_little_maid_eleven:altar_recipe/gomoku"
+    }
+  ]
+}

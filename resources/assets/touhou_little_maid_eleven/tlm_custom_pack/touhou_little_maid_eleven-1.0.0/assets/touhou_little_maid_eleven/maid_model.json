@@ -1,0 +1,976 @@
+{
+	"pack_name": "{pack.touhou_little_maid_eleven.maid.name}",
+	"author": ["Succinum", "Pajinyi", "Hoishi", "ZeniCrow", "Paulzzh", "Tian_mi", "CrystalizedSun", "FumoLover"],
+	"description": ["{pack.touhou_little_maid_eleven.maid.desc}"],
+	"version": "1.0.0",
+	"date": "2019-07-14",
+	"icon": "touhou_little_maid_eleven:textures/maid_icon.png",
+	"model_list": [
+		{
+			"model_id": "touhou_little_maid_eleven:hakurei_reimu",
+			"description": ["{model.touhou_little_maid_eleven.hakurei_reimu.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:hakurei_reimu_2",
+			"model": "touhou_little_maid_eleven:models/entity/hakurei_reimu.json",
+			"name": "{model.touhou_little_maid_eleven.hakurei_reimu.name}",
+			"description": ["{model.touhou_little_maid_eleven.hakurei_reimu.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:hakurei_reimu_type_b",
+			"model": "touhou_little_maid_eleven:models/entity/hakurei_reimu_type_b.json",
+			"name": "{model.touhou_little_maid_eleven.hakurei_reimu.name}",
+			"extra_textures": [
+				"touhou_little_maid_eleven:textures/entity/hakurei_reimu_type_b_2.png",
+				"touhou_little_maid_eleven:textures/entity/hakurei_reimu_vengeful.png",
+				"touhou_little_maid_eleven:textures/entity/hakurei_reimu_vengeful_2.png"
+			],
+			"description": ["{model.touhou_little_maid_eleven.hakurei_reimu.desc}"],
+			"animation": [
+				"touhou_little_maid_eleven:animation/maid/default/head/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/beg.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/music_shake.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/blink.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/hurt.js",
+				"touhou_little_maid_eleven:animation/maid/default/tail/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/arm/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/arm/swing.js",
+				"touhou_little_maid_eleven:animation/maid/default/leg/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/sit/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/sit/skirt_rotation.js",
+				"touhou_little_maid_eleven:animation/maid/default/task/danmaku_attack.js",
+				"touhou_little_maid_eleven:animation/base/rotation/y_high_speed.js",
+				"touhou_little_maid_eleven:animation/base/float/default.js",
+				"touhou_little_maid_eleven:animation/base/rotation/z_normal_speed.js"
+			]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:kirisame_marisa",
+			"description": ["{model.touhou_little_maid_eleven.kirisame_marisa.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:kirisame_marisa_2",
+			"name": "{model.touhou_little_maid_eleven.kirisame_marisa.name}",
+			"description": ["{model.touhou_little_maid_eleven.kirisame_marisa.desc}"],
+			"animation": [
+				"touhou_little_maid_eleven:animation/maid/default/head/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/beg.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/music_shake.js",
+				"touhou_little_maid_eleven:animation/maid/default/sleep/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/blink.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/hurt.js",
+				"touhou_little_maid_eleven:animation/maid/default/leg/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/arm/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/sit/skirt_rotation.js",
+				"touhou_little_maid_eleven:animation/maid/default/sit/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/arm/swing.js"
+			]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:rumia",
+			"description": ["{model.touhou_little_maid_eleven.rumia.desc}"],
+			"animation": [
+				"touhou_little_maid_eleven:animation/maid/default/head/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/beg.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/music_shake.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/blink.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/hurt.js",
+				"touhou_little_maid_eleven:animation/maid/default/arm/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/arm/swing.js",
+				"touhou_little_maid_eleven:animation/maid/default/leg/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/sit/skirt_rotation.js",
+				"touhou_little_maid_eleven:animation/maid/default/sit/default.js"
+			]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:daiyousei",
+			"description": ["{model.touhou_little_maid_eleven.daiyousei.desc}"],
+			"animation": [
+				"touhou_little_maid_eleven:animation/maid/default/head/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/beg.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/music_shake.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/blink.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/hurt.js",
+				"touhou_little_maid_eleven:animation/maid/default/arm/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/arm/swing.js",
+				"touhou_little_maid_eleven:animation/maid/default/leg/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/sit/skirt_rotation.js",
+				"touhou_little_maid_eleven:animation/maid/default/sit/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/wing/default.js"
+			]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:cirno",
+			"description": ["{model.touhou_little_maid_eleven.cirno.desc}"],
+			"animation": [
+				"touhou_little_maid_eleven:animation/maid/default/head/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/beg.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/music_shake.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/blink.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/hurt.js",
+				"touhou_little_maid_eleven:animation/maid/default/arm/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/arm/swing.js",
+				"touhou_little_maid_eleven:animation/maid/default/leg/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/sit/skirt_rotation.js",
+				"touhou_little_maid_eleven:animation/maid/default/sit/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/wing/default.js"
+			]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:cirno_maid",
+			"name": "{model.touhou_little_maid_eleven.cirno.name}",
+			"description": ["{model.touhou_little_maid_eleven.cirno.desc}"],
+			"animation": [
+				"touhou_little_maid_eleven:animation/maid/default/head/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/beg.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/music_shake.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/blink.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/hurt.js",
+				"touhou_little_maid_eleven:animation/maid/default/arm/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/arm/swing.js",
+				"touhou_little_maid_eleven:animation/maid/default/leg/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/sit/skirt_rotation.js",
+				"touhou_little_maid_eleven:animation/maid/default/sit/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/wing/default.js"
+			]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:cirno_tan",
+			"name": "{model.touhou_little_maid_eleven.cirno.name}",
+			"description": ["{model.touhou_little_maid_eleven.cirno.desc}"],
+			"animation": [
+				"touhou_little_maid_eleven:animation/maid/default/head/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/beg.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/music_shake.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/blink.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/hurt.js",
+				"touhou_little_maid_eleven:animation/maid/default/arm/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/arm/swing.js",
+				"touhou_little_maid_eleven:animation/maid/default/leg/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/sit/skirt_rotation.js",
+				"touhou_little_maid_eleven:animation/maid/default/sit/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/wing/default.js"
+			]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:cirno_slim",
+			"name": "{model.touhou_little_maid_eleven.cirno.name}",
+			"description": ["{model.touhou_little_maid_eleven.cirno.desc}"],
+			"extra_textures": ["touhou_little_maid_eleven:textures/entity/cirno_slim_tan.png", "touhou_little_maid_eleven:textures/entity/cirno_slim_maid.png"],
+			"animation": [
+				"touhou_little_maid_eleven:animation/maid/default/head/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/beg.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/music_shake.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/blink.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/hurt.js",
+				"touhou_little_maid_eleven:animation/maid/default/arm/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/arm/swing.js",
+				"touhou_little_maid_eleven:animation/maid/default/leg/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/sit/skirt_rotation.js",
+				"touhou_little_maid_eleven:animation/maid/default/sit/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/wing/default.js"
+			]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:hong_meiling",
+			"description": ["{model.touhou_little_maid_eleven.hong_meiling.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:koakuma",
+			"description": ["{model.touhou_little_maid_eleven.koakuma.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:patchouli_knowledge",
+			"description": ["{model.touhou_little_maid_eleven.patchouli_knowledge.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:patchouli_knowledge_2",
+			"name": "{model.touhou_little_maid_eleven.patchouli_knowledge.name}",
+			"description": ["{model.touhou_little_maid_eleven.patchouli_knowledge.desc}"],
+			"animation": [
+				"touhou_little_maid_eleven:animation/maid/default/head/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/beg.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/music_shake.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/blink.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/hurt.js",
+				"touhou_little_maid_eleven:animation/maid/default/sit/skirt_rotation.js",
+				"touhou_little_maid_eleven:animation/maid/default/leg/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/arm/default.js",
+				"touhou_little_maid_eleven:animation/base/float/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/wing/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/sit/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/arm/swing.js"
+			]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:izayoi_sakuya",
+			"description": ["{model.touhou_little_maid_eleven.izayoi_sakuya.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:remilia_scarlet",
+			"description": ["{model.touhou_little_maid_eleven.remilia_scarlet.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:remilia_scarlet_2",
+			"name": "{model.touhou_little_maid_eleven.remilia_scarlet.name}",
+			"description": ["{model.touhou_little_maid_eleven.remilia_scarlet.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:flandre_scarlet",
+			"description": ["{model.touhou_little_maid_eleven.flandre_scarlet.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:letty_whiterock",
+			"description": ["{model.touhou_little_maid_eleven.letty_whiterock.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:chen",
+			"description": ["{model.touhou_little_maid_eleven.chen.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:alice_margatroid",
+			"description": ["{model.touhou_little_maid_eleven.alice_margatroid.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:shanghai_doll",
+			"description": ["{model.touhou_little_maid_eleven.shanghai_doll.desc}"],
+			"render_entity_scale": 0.6,
+			"render_item_scale": 1.2
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:hourai_doll",
+			"description": ["{model.touhou_little_maid_eleven.hourai_doll.desc}"],
+			"render_entity_scale": 0.6,
+			"render_item_scale": 1.2
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:goliath_doll",
+			"description": ["{model.touhou_little_maid_eleven.goliath_doll.desc}"],
+			"render_entity_scale": 1.5,
+			"render_item_scale": 0.8
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:lily_white",
+			"description": ["{model.touhou_little_maid_eleven.lily_white.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:lily_black",
+			"description": ["{model.touhou_little_maid_eleven.lily_white.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:lunasa_prismriver",
+			"description": ["{model.touhou_little_maid_eleven.lunasa_prismriver.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:merlin_prismriver",
+			"description": ["{model.touhou_little_maid_eleven.merlin_prismriver.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:lyrica_prismriver",
+			"description": ["{model.touhou_little_maid_eleven.lyrica_prismriver.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:konpaku_youmu",
+			"description": ["{model.touhou_little_maid_eleven.konpaku_youmu.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:saigyouji_yuyuko",
+			"description": ["{model.touhou_little_maid_eleven.saigyouji_yuyuko.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:yakumo_ran",
+			"description": ["{model.touhou_little_maid_eleven.yakumo_ran.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:yukari_yakumo",
+			"description": ["{model.touhou_little_maid_eleven.yukari_yakumo.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:ibuki_suika",
+			"description": ["{model.touhou_little_maid_eleven.ibuki_suika.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:wriggle_nightbug",
+			"description": ["{model.touhou_little_maid_eleven.wriggle_nightbug.desc}"],
+			"animation": [
+				"touhou_little_maid_eleven:animation/maid/default/head/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/beg.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/music_shake.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/blink.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/hurt.js",
+				"touhou_little_maid_eleven:animation/maid/default/arm/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/arm/swing.js",
+				"touhou_little_maid_eleven:animation/maid/default/leg/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/sit/default.js"
+			]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:mystia_lorelei",
+			"description": ["{model.touhou_little_maid_eleven.mystia_lorelei.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:keine_kamishirasawa",
+			"description": ["{model.touhou_little_maid_eleven.keine_kamishirasawa.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:keine_kamishirasawa_2",
+			"name": "{model.touhou_little_maid_eleven.keine_kamishirasawa.name}",
+			"description": ["{model.touhou_little_maid_eleven.keine_kamishirasawa.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:tewi_inaba",
+			"description": ["{model.touhou_little_maid_eleven.tewi_inaba.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:reisen_udongein_inaba",
+			"description": ["{model.touhou_little_maid_eleven.reisen_udongein_inaba.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:yagokoro_eirin",
+			"description": ["{model.touhou_little_maid_eleven.yagokoro_eirin.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:houraisan_kaguya",
+			"description": ["{model.touhou_little_maid_eleven.houraisan_kaguya.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:fujiwara_no_mokou",
+			"description": ["{model.touhou_little_maid_eleven.fujiwara_no_mokou.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:syameimaru_aya",
+			"description": ["{model.touhou_little_maid_eleven.syameimaru_aya.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:medicine_melancholy",
+			"description": ["{model.touhou_little_maid_eleven.medicine_melancholy.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:kazami_yuka",
+			"description": ["{model.touhou_little_maid_eleven.kazami_yuka.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:onozuka_komachi",
+			"description": ["{model.touhou_little_maid_eleven.onozuka_komachi.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:shikieiki_yamaxanadu",
+			"description": ["{model.touhou_little_maid_eleven.shikieiki_yamaxanadu.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:aki_sizuha",
+			"description": ["{model.touhou_little_maid_eleven.aki_sizuha.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:minoriko_aki",
+			"description": ["{model.touhou_little_maid_eleven.minoriko_aki.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:kagiyama_hina",
+			"description": ["{model.touhou_little_maid_eleven.kagiyama_hina.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:kawasiro_nitori",
+			"description": ["{model.touhou_little_maid_eleven.kawasiro_nitori.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:inubashiri_momizi",
+			"description": ["{model.touhou_little_maid_eleven.inubashiri_momizi.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:kochiya_sanae",
+			"description": ["{model.touhou_little_maid_eleven.kochiya_sanae.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:yasaka_kanako",
+			"description": ["{model.touhou_little_maid_eleven.yasaka_kanako.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:moriya_suwako",
+			"description": ["{model.touhou_little_maid_eleven.moriya_suwako.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:nagae_iku",
+			"description": ["{model.touhou_little_maid_eleven.nagae_iku.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:hinanawi_tenshi",
+			"description": ["{model.touhou_little_maid_eleven.hinanawi_tenshi.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:kisume",
+			"description": ["{model.touhou_little_maid_eleven.kisume.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:kurodani_yamame",
+			"description": ["{model.touhou_little_maid_eleven.kurodani_yamame.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:mizuhashi_parsee",
+			"description": ["{model.touhou_little_maid_eleven.mizuhashi_parsee.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:hoshiguma_yugi",
+			"description": ["{model.touhou_little_maid_eleven.hoshiguma_yugi.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:komeiji_satori",
+			"description": ["{model.touhou_little_maid_eleven.komeiji_satori.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:kaenbyou_rin",
+			"description": ["{model.touhou_little_maid_eleven.kaenbyou_rin.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:reiuji_utsuho",
+			"description": ["{model.touhou_little_maid_eleven.reiuji_utsuho.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:komeiji_koishi",
+			"description": ["{model.touhou_little_maid_eleven.komeiji_koishi.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:komeiji_koishi_2",
+			"name": "{model.touhou_little_maid_eleven.komeiji_koishi.name}",
+			"description": ["{model.touhou_little_maid_eleven.komeiji_koishi.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:nazrin",
+			"description": ["{model.touhou_little_maid_eleven.nazrin.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:tatara_kogasa",
+			"description": ["{model.touhou_little_maid_eleven.tatara_kogasa.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:kumoi_ichirin",
+			"description": ["{model.touhou_little_maid_eleven.kumoi_ichirin.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:murasa_minamitsu",
+			"description": ["{model.touhou_little_maid_eleven.murasa_minamitsu.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:toramaru_shou",
+			"description": ["{model.touhou_little_maid_eleven.toramaru_shou.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:hijiri_byakuren",
+			"description": ["{model.touhou_little_maid_eleven.hijiri_byakuren.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:houjuu_nue",
+			"description": ["{model.touhou_little_maid_eleven.houjuu_nue.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:himekaidou_hatate",
+			"description": ["{model.touhou_little_maid_eleven.himekaidou_hatate.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:kasodani_kyouko",
+			"description": ["{model.touhou_little_maid_eleven.kasodani_kyouko.desc}"],
+			"animation": [
+				"touhou_little_maid_eleven:animation/maid/default/head/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/beg.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/music_shake.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/blink.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/hurt.js",
+				"touhou_little_maid_eleven:animation/maid/default/arm/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/arm/swing.js",
+				"touhou_little_maid_eleven:animation/maid/default/leg/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/armor/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/sit/default.js"
+			]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:miyako_yoshika",
+			"description": ["{model.touhou_little_maid_eleven.miyako_yoshika.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:kaku_seiga",
+			"description": ["{model.touhou_little_maid_eleven.kaku_seiga.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:mononobe_no_futo",
+			"description": ["{model.touhou_little_maid_eleven.mononobe_no_futo.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:toyosatomimi_no_miko",
+			"description": ["{model.touhou_little_maid_eleven.toyosatomimi_no_miko.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:soga_no_toziko",
+			"description": ["{model.touhou_little_maid_eleven.soga_no_toziko.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:hata_no_kokoro",
+			"description": ["{model.touhou_little_maid_eleven.hata_no_kokoro.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:hutatsuiwa_mamizou",
+			"description": ["{model.touhou_little_maid_eleven.hutatsuiwa_mamizou.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:wakasagihime",
+			"description": ["{model.touhou_little_maid_eleven.wakasagihime.desc}"],
+			"animation": [
+				"touhou_little_maid_eleven:animation/maid/default/head/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/blink.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/beg.js",
+				"touhou_little_maid_eleven:animation/maid/default/arm/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/arm/swing.js",
+				"touhou_little_maid_eleven:animation/special/wakasagihime_sit.js"
+			],
+			"can_riding_broom": false
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:sekibanki",
+			"description": ["{model.touhou_little_maid_eleven.sekibanki.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:imaizumi_kagerou",
+			"description": ["{model.touhou_little_maid_eleven.imaizumi_kagerou.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:tsukumo_yatsuhashi",
+			"description": ["{model.touhou_little_maid_eleven.tsukumo_yatsuhashi.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:tsukumo_benben",
+			"description": ["{model.touhou_little_maid_eleven.tsukumo_benben.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:kijin_seija",
+			"description": ["{model.touhou_little_maid_eleven.kijin_seija.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:sukuna_shinmyoumaru",
+			"description": ["{model.touhou_little_maid_eleven.sukuna_shinmyoumaru.desc}"],
+			"render_entity_scale": 0.7
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:horikawa_raiko",
+			"description": ["{model.touhou_little_maid_eleven.horikawa_raiko.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:usami_sumireko",
+			"description": ["{model.touhou_little_maid_eleven.usami_sumireko.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:seiran",
+			"description": ["{model.touhou_little_maid_eleven.seiran.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:ringo",
+			"description": ["{model.touhou_little_maid_eleven.ringo.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:doremy_sweet",
+			"description": ["{model.touhou_little_maid_eleven.doremy_sweet.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:kisin_sagume",
+			"description": ["{model.touhou_little_maid_eleven.kisin_sagume.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:clownpiece",
+			"description": ["{model.touhou_little_maid_eleven.clownpiece.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:junko",
+			"description": ["{model.touhou_little_maid_eleven.junko.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:hecatia_lapislazuli",
+			"description": ["{model.touhou_little_maid_eleven.hecatia_lapislazuli.desc}"],
+			"animation": [
+				"touhou_little_maid_eleven:animation/maid/default/head/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/blink.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/beg.js",
+				"touhou_little_maid_eleven:animation/maid/default/leg/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/arm/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/arm/swing.js",
+				"touhou_little_maid_eleven:animation/maid/default/sit/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/armor/default.js",
+				"touhou_little_maid_eleven:animation/special/hecatia_dimension.js"
+			]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:yorigami_jyoon",
+			"description": ["{model.touhou_little_maid_eleven.yorigami_jyoon.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:yorigami_shion",
+			"description": ["{model.touhou_little_maid_eleven.yorigami_shion.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:eternity_larva",
+			"description": ["{model.touhou_little_maid_eleven.eternity_larva.desc}"],
+			"animation": [
+				"touhou_little_maid_eleven:animation/maid/default/head/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/beg.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/music_shake.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/blink.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/hurt.js",
+				"touhou_little_maid_eleven:animation/maid/default/arm/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/arm/swing.js",
+				"touhou_little_maid_eleven:animation/maid/default/leg/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/sit/skirt_rotation_swing.js",
+				"touhou_little_maid_eleven:animation/maid/default/sit/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/wing/default.js"
+			]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:sakata_nemuno",
+			"description": ["{model.touhou_little_maid_eleven.sakata_nemuno.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:komano_aunn",
+			"description": ["{model.touhou_little_maid_eleven.komano_aunn.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:yatadera_narumi",
+			"description": ["{model.touhou_little_maid_eleven.yatadera_narumi.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:nishida_satono",
+			"description": ["{model.touhou_little_maid_eleven.nishida_satono.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:teireid_mai",
+			"description": ["{model.touhou_little_maid_eleven.teireid_mai.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:matara_okina",
+			"description": ["{model.touhou_little_maid_eleven.matara_okina.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:ebisu_eika",
+			"description": ["{model.touhou_little_maid_eleven.ebisu_eika.desc}"],
+			"animation": [
+				"touhou_little_maid_eleven:animation/maid/default/head/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/beg.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/music_shake.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/blink.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/hurt.js",
+				"touhou_little_maid_eleven:animation/maid/default/armor/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/arm/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/arm/swing.js",
+				"touhou_little_maid_eleven:animation/maid/default/leg/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/sit/default.js"
+			]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:ushizaki_urumi",
+			"description": ["{model.touhou_little_maid_eleven.ushizaki_urumi.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:niwatari_kutaka",
+			"description": ["{model.touhou_little_maid_eleven.niwatari_kutaka.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:kitcho_yachie",
+			"description": ["{model.touhou_little_maid_eleven.kitcho_yachie.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:joutougu_mayumi",
+			"description": ["{model.touhou_little_maid_eleven.joutougu_mayumi.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:haniyasushin_keiki",
+			"description": ["{model.touhou_little_maid_eleven.haniyasushin_keiki.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:kurokoma_saki",
+			"description": ["{model.touhou_little_maid_eleven.kurokoma_saki.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:toutetsu_yuma",
+			"description": ["{model.touhou_little_maid_eleven.toutetsu_yuma.desc}"],
+			"animation": [
+				"touhou_little_maid_eleven:animation/maid/default/head/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/beg.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/music_shake.js",
+				"touhou_little_maid_eleven:animation/maid/default/arm/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/arm/swing.js",
+				"touhou_little_maid_eleven:animation/maid/default/leg/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/sit/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/blink.js",
+				"touhou_little_maid_eleven:animation/maid/default/sit/skirt_rotation.js"
+			]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:goutokuzi_mike",
+			"description": ["{model.touhou_little_maid_eleven.goutokuzi_mike.desc}"],
+			"animation": [
+				"touhou_little_maid_eleven:animation/maid/default/head/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/beg.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/music_shake.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/blink.js",
+				"touhou_little_maid_eleven:animation/maid/default/arm/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/arm/swing.js",
+				"touhou_little_maid_eleven:animation/maid/default/leg/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/tail/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/sit/skirt_rotation.js",
+				"touhou_little_maid_eleven:animation/maid/default/sit/default.js"
+			]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:yamashiro_takane",
+			"description": ["{model.touhou_little_maid_eleven.yamashiro_takane.desc}"],
+			"animation": [
+				"touhou_little_maid_eleven:animation/maid/default/head/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/beg.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/music_shake.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/blink.js",
+				"touhou_little_maid_eleven:animation/maid/default/arm/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/arm/swing.js",
+				"touhou_little_maid_eleven:animation/maid/default/leg/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/sit/skirt_rotation.js",
+				"touhou_little_maid_eleven:animation/maid/default/sit/default.js"
+			]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:komakusa_sannyo",
+			"description": ["{model.touhou_little_maid_eleven.komakusa_sannyo.desc}"],
+			"animation": [
+				"touhou_little_maid_eleven:animation/maid/default/head/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/beg.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/music_shake.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/blink.js",
+				"touhou_little_maid_eleven:animation/maid/default/arm/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/arm/swing.js",
+				"touhou_little_maid_eleven:animation/maid/default/leg/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/sit/skirt_rotation.js",
+				"touhou_little_maid_eleven:animation/maid/default/sit/default.js"
+			]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:tamatsukuri_misumaru",
+			"description": ["{model.touhou_little_maid_eleven.tamatsukuri_misumaru.desc}"],
+			"animation": [
+				"touhou_little_maid_eleven:animation/maid/default/head/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/beg.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/music_shake.js",
+				"touhou_little_maid_eleven:animation/maid/default/arm/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/arm/swing.js",
+				"touhou_little_maid_eleven:animation/maid/default/leg/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/sit/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/blink.js",
+				"touhou_little_maid_eleven:animation/maid/default/sit/skirt_rotation.js"
+			]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:kudamaki_tsukasa",
+			"description": ["{model.touhou_little_maid_eleven.kudamaki_tsukasa.desc}"],
+			"animation": [
+				"touhou_little_maid_eleven:animation/maid/default/head/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/beg.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/music_shake.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/blink.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/ear_shake.js",
+				"touhou_little_maid_eleven:animation/maid/default/arm/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/arm/swing.js",
+				"touhou_little_maid_eleven:animation/maid/default/leg/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/sit/skirt_rotation.js",
+				"touhou_little_maid_eleven:animation/maid/default/sit/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/tail/default.js"
+			]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:iizunamaru_megumu",
+			"description": ["{model.touhou_little_maid_eleven.iizunamaru_megumu.desc}"],
+			"animation": [
+				"touhou_little_maid_eleven:animation/maid/default/head/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/beg.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/music_shake.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/blink.js",
+				"touhou_little_maid_eleven:animation/maid/default/arm/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/arm/swing.js",
+				"touhou_little_maid_eleven:animation/maid/default/leg/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/armor/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/sit/skirt_rotation.js",
+				"touhou_little_maid_eleven:animation/maid/default/sit/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/task/attack.js"
+			]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:tenkyu_chimata",
+			"description": ["{model.touhou_little_maid_eleven.tenkyu_chimata.desc}"],
+			"animation": [
+				"touhou_little_maid_eleven:animation/maid/default/head/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/beg.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/music_shake.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/blink.js",
+				"touhou_little_maid_eleven:animation/maid/default/arm/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/arm/swing.js",
+				"touhou_little_maid_eleven:animation/maid/default/leg/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/sit/skirt_rotation.js",
+				"touhou_little_maid_eleven:animation/maid/default/sit/default.js",
+				"touhou_little_maid_eleven:animation/base/rotation/reciprocate.js",
+				"touhou_little_maid_eleven:animation/base/float/default.js"
+			]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:himemushi_momoyo",
+			"description": ["{model.touhou_little_maid_eleven.himemushi_momoyo.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:son_biten",
+			"description": ["{model.touhou_little_maid_eleven.son_biten.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:mitsugashira_enoko",
+			"description": ["{model.touhou_little_maid_eleven.mitsugashira_enoko.desc}"],
+			"animation": [
+				"touhou_little_maid_eleven:animation/maid/default/head/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/beg.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/music_shake.js",
+				"touhou_little_maid_eleven:animation/maid/default/arm/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/arm/swing.js",
+				"touhou_little_maid_eleven:animation/maid/default/leg/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/sit/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/blink.js",
+				"touhou_little_maid_eleven:animation/maid/default/tail/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/sit/skirt_rotation.js"
+			]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:tenkajin_chiyari",
+			"description": ["{model.touhou_little_maid_eleven.tenkajin_chiyari.desc}"],
+			"animation": [
+				"touhou_little_maid_eleven:animation/maid/default/head/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/beg.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/music_shake.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/blink.js",
+				"touhou_little_maid_eleven:animation/maid/default/arm/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/arm/swing.js",
+				"touhou_little_maid_eleven:animation/maid/default/leg/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/sit/skirt_rotation.js",
+				"touhou_little_maid_eleven:animation/maid/default/sit/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/tail/default.js",
+				"touhou_little_maid_eleven:animation/base/float/default.js"
+			]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:yomotsu_hisami",
+			"description": ["{model.touhou_little_maid_eleven.yomotsu_hisami.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:nippaku_zanmu",
+			"description": ["{model.touhou_little_maid_eleven.nippaku_zanmu.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:ubame_chirizuka",
+			"description": ["{model.touhou_little_maid_eleven.ubame_chirizuka.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:chimi_houjuu",
+			"description": ["{model.touhou_little_maid_eleven.chimi_houjuu.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:nareko_michigami",
+			"description": ["{model.touhou_little_maid_eleven.nareko_michigami.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:yuiman_asama",
+			"description": ["{model.touhou_little_maid_eleven.yuiman_asama.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:ariya_iwanaga",
+			"description": ["{model.touhou_little_maid_eleven.ariya_iwanaga.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:watari_nina",
+			"description": ["{model.touhou_little_maid_eleven.watari_nina.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:morichika_rinnosuke",
+			"description": ["{model.touhou_little_maid_eleven.morichika_rinnosuke.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:tokiko",
+			"description": ["{model.touhou_little_maid_eleven.tokiko.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:sunny_milk",
+			"description": ["{model.touhou_little_maid_eleven.sunny_milk.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:luna_child",
+			"description": ["{model.touhou_little_maid_eleven.luna_child.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:star_sapphire",
+			"description": ["{model.touhou_little_maid_eleven.star_sapphire.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:watatsuki_no_toyohime",
+			"description": ["{model.touhou_little_maid_eleven.watatsuki_no_toyohime.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:watatsuki_no_yorihime",
+			"description": ["{model.touhou_little_maid_eleven.watatsuki_no_yorihime.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:reisen",
+			"description": ["{model.touhou_little_maid_eleven.reisen.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:hieda_no_akyuu",
+			"description": ["{model.touhou_little_maid_eleven.hieda_no_akyuu.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:ibaraki_kasen",
+			"description": ["{model.touhou_little_maid_eleven.ibaraki_kasen.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:ibaraki_kasen_2",
+			"name": "{model.touhou_little_maid_eleven.ibaraki_kasen.name}",
+			"description": ["{model.touhou_little_maid_eleven.ibaraki_kasen.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:motoori_kosuzu",
+			"description": ["{model.touhou_little_maid_eleven.motoori_kosuzu.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:miyadeguchi_mizuchi",
+			"description": ["{model.touhou_little_maid_eleven.miyadeguchi_mizuchi.desc}"],
+			"animation": [
+				"touhou_little_maid_eleven:animation/maid/default/head/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/beg.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/music_shake.js",
+				"touhou_little_maid_eleven:animation/maid/default/arm/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/arm/swing.js",
+				"touhou_little_maid_eleven:animation/maid/default/leg/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/sit/default.js",
+				"touhou_little_maid_eleven:animation/maid/default/head/blink.js",
+				"touhou_little_maid_eleven:animation/maid/default/sit/skirt_rotation.js"
+			]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:miyoi_okunoda",
+			"description": ["{model.touhou_little_maid_eleven.miyoi_okunoda.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:usami_renko",
+			"description": ["{model.touhou_little_maid_eleven.usami_renko.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:maribel_hearn",
+			"description": ["{model.touhou_little_maid_eleven.maribel_hearn.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:satsuki_rin",
+			"description": ["{model.touhou_little_maid_eleven.satsuki_rin.desc}"]
+		},
+		{
+			"model_id": "touhou_little_maid_eleven:moesumika",
+			"easter_egg": {
+				"tag": "moesumika",
+				"encrypt": false
+			},
+			"description": ["{model.touhou_little_maid_eleven.moesumika.desc}"]
+		}
+	]
+}

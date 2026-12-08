@@ -1,0 +1,32 @@
+{
+  "sortnum": 7,
+  "name": "patchouli.touhou_little_maid_eleven.book.entries.maid.backpack.name",
+  "icon": "touhou_little_maid_eleven:maid_backpack_small",
+  "category": "touhou_little_maid_eleven:maid",
+  "pages": [
+    {
+      "type": "spotlight",
+      "item": "touhou_little_maid_eleven:maid_backpack_middle",
+      "text": "patchouli.touhou_little_maid_eleven.book.entries.maid.backpack.pages.0.text"
+    },
+    {
+      "type": "image",
+      "images": [
+        "touhou_little_maid_eleven:textures/book/backpack.png"
+      ],
+      "text": "patchouli.touhou_little_maid_eleven.book.entries.maid.backpack.pages.1.text"
+    },
+    {
+      "type": "altar_recipe",
+      "recipe_id": "touhou_little_maid_eleven:altar_recipe/maid_backpack_big"
+    },
+    {
+      "type": "altar_recipe",
+      "recipe_id": "touhou_little_maid_eleven:altar_recipe/maid_backpack_middle"
+    },
+    {
+      "type": "altar_recipe",
+      "recipe_id": "touhou_little_maid_eleven:altar_recipe/maid_backpack_small"
+    }
+  ]
+}

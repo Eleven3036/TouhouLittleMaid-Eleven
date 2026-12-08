@@ -1,0 +1,27 @@
+{
+  "sortnum": 13,
+  "name": "patchouli.touhou_little_maid_eleven.book.entries.other.fox_scroll.name",
+  "icon": "touhou_little_maid_eleven:red_fox_scroll",
+  "category": "touhou_little_maid_eleven:other",
+  "pages": [
+    {
+      "type": "spotlight",
+      "item": "touhou_little_maid_eleven:red_fox_scroll,touhou_little_maid_eleven:white_fox_scroll",
+      "text": "patchouli.touhou_little_maid_eleven.book.entries.other.fox_scroll.pages.0.text"
+    },
+    {
+      "type": "image",
+      "images": [
+        "touhou_little_maid_eleven:textures/book/fox_scroll.png"
+      ]
+    },
+    {
+      "type": "altar_recipe",
+      "recipe_id": "touhou_little_maid_eleven:altar_recipe/red_fox_scroll"
+    },
+    {
+      "type": "altar_recipe",
+      "recipe_id": "touhou_little_maid_eleven:altar_recipe/white_fox_scroll"
+    }
+  ]
+}

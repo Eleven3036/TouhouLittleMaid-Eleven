@@ -1,0 +1,13 @@
+{
+  "type": "neoforge:add_table",
+  "conditions": [
+    {
+      "type": "touhou_little_maid_eleven:loot_table_type",
+      "loot_table_add": "touhou_little_maid_eleven:chest/maid_buried_treasure",
+      "loot_table_id": "minecraft:chests/buried_treasure",
+      "loot_table_type": "minecraft:chest"
+    }
+  ],
+  "priority": 1,
+  "table": "touhou_little_maid_eleven:chest/maid_buried_treasure"
+}

@@ -1,0 +1,71 @@
+package com.github.tartaricacid.touhoulittlemaid.init.registry;
+
+import com.github.tartaricacid.touhoulittlemaid.TouhouLittleMaid;
+import com.github.tartaricacid.touhoulittlemaid.ai.agent.context.GameContextRegister;
+import com.github.tartaricacid.touhoulittlemaid.ai.agent.skill.SkillLoader;
+import com.github.tartaricacid.touhoulittlemaid.ai.agent.tool.ToolRegister;
+import com.github.tartaricacid.touhoulittlemaid.ai.service.SerializerRegister;
+import com.github.tartaricacid.touhoulittlemaid.block.multiblock.MultiBlockManager;
+import com.github.tartaricacid.touhoulittlemaid.compat.curios.menu.CuriosContainer;
+import com.github.tartaricacid.touhoulittlemaid.debug.target.DebugMaidManager;
+import com.github.tartaricacid.touhoulittlemaid.entity.ai.brain.ExtraMaidBrainManager;
+import com.github.tartaricacid.touhoulittlemaid.entity.ai.edible.MaidEdibleBlockManager;
+import com.github.tartaricacid.touhoulittlemaid.entity.ai.fishing.FishingTypeManager;
+import com.github.tartaricacid.touhoulittlemaid.entity.backpack.BackpackManager;
+import com.github.tartaricacid.touhoulittlemaid.entity.chatbubble.ChatBubbleRegister;
+import com.github.tartaricacid.touhoulittlemaid.entity.info.ServerCustomPackLoader;
+import com.github.tartaricacid.touhoulittlemaid.entity.item.control.BroomControlManager;
+import com.github.tartaricacid.touhoulittlemaid.entity.task.TaskManager;
+import com.github.tartaricacid.touhoulittlemaid.entity.task.crop.SpecialCropManager;
+import com.github.tartaricacid.touhoulittlemaid.entity.task.meal.MaidMealManager;
+import com.github.tartaricacid.touhoulittlemaid.item.bauble.BaubleManager;
+import com.github.tartaricacid.touhoulittlemaid.util.AnnotatedInstanceUtil;
+import com.github.tartaricacid.touhoulittlemaid.util.IdentifierUtil;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModList;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.neoforge.registries.RegisterEvent;
+
+@EventBusSubscriber()
+public final class CommonRegistry {
+    @SubscribeEvent
+    public static void onSetupEvent(FMLCommonSetupEvent event) {
+        event.enqueueWork(ServerCustomPackLoader::reloadPacks);
+        event.enqueueWork(CommonRegistry::modApiInit);
+    }
+
+    @SubscribeEvent
+    public static void onRegisterEvent(RegisterEvent event) {
+        if (false) { // TODO port: 26.3 RegisterEvent#getRegistry 已移除
+            // Curios 兼容
+            if (ModList.get().isLoaded(CompatRegistry.CURIOS)) {
+                Identifier id = IdentifierUtil.modLoc("curios_container");
+                // TODO port: 26.3 RegisterEvent 新签名待接入
+            }
+        }
+    }
+
+    private static void modApiInit() {
+        TouhouLittleMaid.EXTENSIONS = AnnotatedInstanceUtil.getModExtensions();
+        ExtraMaidBrainManager.init();
+        TaskManager.init();
+        BackpackManager.init();
+        BaubleManager.init();
+        MultiBlockManager.init();
+        MaidMealManager.init();
+        FishingTypeManager.init();
+        SerializerRegister.init();
+        // FunctionCallRegister.init();
+        SkillLoader.init();
+        GameContextRegister.init();
+        ToolRegister.init();
+        ChatBubbleRegister.init();
+        DebugMaidManager.init();
+        BroomControlManager.init();
+        SpecialCropManager.init();
+        MaidEdibleBlockManager.init();
+    }
+}

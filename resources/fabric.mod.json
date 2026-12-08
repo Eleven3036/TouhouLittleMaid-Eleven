@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "touhou_little_maid_eleven",
+  "version": "2.0.0-port",
+  "name": "Touhou Little Maid: Eleven",
+  "description": "由 Eleven 移植的高版本 Fabric 车万女仆 Mod。",
+  "authors": [
+    "Eleven",
+    "Tartaric Acid"
+  ],
+  "icon": "logo.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.github.tartaricacid.touhoulittlemaid.fabric.TLMFabricMod"
+    ],
+    "client": [
+      "com.github.tartaricacid.touhoulittlemaid.fabric.TLMFabricClient"
+    ],
+    "jei_mod_plugin": [
+      "com.github.tartaricacid.touhoulittlemaid.jei.TLMJeiPlugin"
+    ]
+  },
+  "mixins": [
+    "touhou_little_maid_eleven.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": ">=0.160.6",
+    "forgeconfigapiport": ">=26.3.1"
+  },
+  "recommends": {
+    "jei": "*",
+    "modmenu": "*"
+  }
+}

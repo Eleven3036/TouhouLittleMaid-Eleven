@@ -1,0 +1,13 @@
+{
+  "type": "neoforge:add_table",
+  "conditions": [
+    {
+      "type": "touhou_little_maid_eleven:loot_table_type",
+      "loot_table_add": "touhou_little_maid_eleven:fishing/power_point",
+      "loot_table_id": "minecraft:gameplay/fishing/junk",
+      "loot_table_type": "minecraft:fishing"
+    }
+  ],
+  "priority": 1,
+  "table": "touhou_little_maid_eleven:fishing/power_point"
+}

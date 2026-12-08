@@ -1,0 +1,25 @@
+{
+  "sortnum": 11,
+  "name": "patchouli.touhou_little_maid_eleven.book.entries.other.maid_joy.name",
+  "icon": "touhou_little_maid_eleven:keyboard",
+  "category": "touhou_little_maid_eleven:other",
+  "pages": [
+    {
+      "type": "spotlight",
+      "item": "touhou_little_maid_eleven:keyboard,touhou_little_maid_eleven:bookshelf,touhou_little_maid_eleven:computer,touhou_little_maid_eleven:gomoku",
+      "text": "patchouli.touhou_little_maid_eleven.book.entries.other.maid_joy.pages.0.text"
+    },
+    {
+      "type": "altar_recipe",
+      "recipe_id": "touhou_little_maid_eleven:altar_recipe/computer"
+    },
+    {
+      "type": "altar_recipe",
+      "recipe_id": "touhou_little_maid_eleven:altar_recipe/keyboard"
+    },
+    {
+      "type": "altar_recipe",
+      "recipe_id": "touhou_little_maid_eleven:altar_recipe/bookshelf"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "type": "touhou_little_maid_eleven:altar",
+  "entity": "touhou_little_maid_eleven:box",
+  "ingredients": [
+    "#c:gems/diamond",
+    "#c:gems/lapis",
+    "#c:ingots/gold",
+    "#c:dusts/redstone",
+    "#c:ingots/iron",
+    "minecraft:coal"
+  ],
+  "lang": "jei.touhou_little_maid_eleven.altar_craft.spawn_box.result",
+  "power": 0.5,
+  "result": {
+    "id": "touhou_little_maid_eleven:maid_spawn_egg"
+  }
+}

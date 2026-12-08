@@ -1,0 +1,24 @@
+{
+  "sortnum": 5,
+  "name": "patchouli.touhou_little_maid_eleven.book.entries.other.maid_bed.name",
+  "icon": "touhou_little_maid_eleven:pink_maid_bed",
+  "category": "touhou_little_maid_eleven:other",
+  "pages": [
+    {
+      "type": "spotlight",
+      "item": "touhou_little_maid_eleven:pink_maid_bed",
+      "text": "patchouli.touhou_little_maid_eleven.book.entries.other.maid_bed.pages.0.text"
+    },
+    {
+      "type": "image",
+      "images": [
+        "touhou_little_maid_eleven:textures/book/bed.png"
+      ],
+      "text": "patchouli.touhou_little_maid_eleven.book.entries.other.maid_bed.pages.1.text"
+    },
+    {
+      "type": "altar_recipe",
+      "recipe_id": "touhou_little_maid_eleven:altar_recipe/pink_maid_bed"
+    }
+  ]
+}
