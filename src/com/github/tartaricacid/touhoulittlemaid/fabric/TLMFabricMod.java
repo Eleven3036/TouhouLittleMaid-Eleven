@@ -220,7 +220,7 @@ public final class TLMFabricMod implements ModInitializer {
 
         @Override
         public String getVersion() {
-            return "3.0.1";
+            return "3.0.2";
         }
     }
 }

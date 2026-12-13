@@ -12,7 +12,7 @@ $procDir = Join-Path $build 'processor'
 $genDir  = Join-Path $build 'generated-src'
 $javac   = 'C:\Program Files\Zulu\zulu-25\bin\javac.exe'
 $jarTool = 'C:\Program Files\Zulu\zulu-25\bin\jar.exe'
-$modVersion = '3.0.1'
+$modVersion = '3.0.2'
 # 交付文件名规范：[车万女仆：Eleven]Touhou Little Maid：Eleven-26.3Fabric-<版本号>.jar
 # Windows 文件名不允许半角冒号，因此模组名中的冒号统一写作全角「：」
 $modJarName = '[车万女仆：Eleven]Touhou Little Maid：Eleven-26.3Fabric-' + $modVersion + '.jar'
