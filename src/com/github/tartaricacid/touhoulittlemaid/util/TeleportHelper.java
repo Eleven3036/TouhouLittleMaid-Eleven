@@ -4,6 +4,7 @@ import com.github.tartaricacid.touhoulittlemaid.entity.passive.EntityMaid;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
@@ -42,7 +43,8 @@ public final class TeleportHelper {
         boolean isMotion = blockState.isSolid();
         boolean isWater = blockState.getFluidState().is(FluidTags.WATER);
         if (isMotion && !isWater) {
-            boolean teleportIsSuccess = maid.randomTeleport(x, y, z, true, (net.minecraft.tags.TagKey<net.minecraft.world.level.block.Block>) null);
+            // 26.3 的 randomTeleport 新增了避免落点的方块标签参数，若传 null 会在 state.is(null) 处抛 NPE
+            boolean teleportIsSuccess = maid.randomTeleport(x, y, z, true, BlockTags.DANGEROUS_FOR_TELEPORTATION);
             if (teleportIsSuccess && !maid.isSilent()) {
                 maid.level().playSound(null, maid.xo, maid.yo, maid.zo, SoundEvents.ENDERMAN_TELEPORT, maid.getSoundSource(), 1.0F, 1.0F);
                 maid.playSound(SoundEvents.ENDERMAN_TELEPORT, 1.0F, 1.0F);

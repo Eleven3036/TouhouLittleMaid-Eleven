@@ -25,6 +25,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.FluidTags;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityAttachment;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BannerItem;
@@ -288,6 +289,10 @@ public class EntityMaidRenderState extends HumanoidRenderState {
         state.playerVehicle = maid.getVehicle() instanceof Player;
         state.sitting = maid.isMaidInSittingPose();
         state.swingTime = (int) maid.getSwingAnimation(0f);
+        // 26.3 由 ArmedEntityRenderState 提供挥击进度与正在挥击的手，
+        // attackArm 约定：0 = 副手（左手），1 = 主手（右手），供 isSwingLeftHand 判断
+        state.attackTime = state.swingAnimation;
+        state.attackArm = (state.currentSwing != null && state.currentSwing.hand() == InteractionHand.OFF_HAND) ? 0 : 1;
         state.sleeping = maid.isSleeping();
         state.begging = maid.isBegging();
         state.swingingArms = maid.isSwingingArms();

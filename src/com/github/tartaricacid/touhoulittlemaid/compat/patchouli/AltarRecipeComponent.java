@@ -72,10 +72,8 @@ public class AltarRecipeComponent implements IComponentProcessor {
                 return IVariable.from(ItemStack.EMPTY, level.registryAccess());
             }
             List<String> stackNames = Lists.newArrayList();
-            HolderSet<Item> stacks = ingredient.getValues();
-            for (Holder<Item> holder : stacks) {
-                stackNames.add(holder.getRegisteredName());
-            }
+            // 26.3：Ingredient#getValues 已改为 items()（Stream<Holder<Item>>）
+            ingredient.items().forEach(holder -> stackNames.add(holder.getRegisteredName()));
             return IVariable.wrap(StringUtils.join(stackNames, ","), level.registryAccess());
         }
 

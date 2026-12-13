@@ -657,6 +657,8 @@
   "message.touhou_little_maid_eleven.servant_bell.not_same_dimension": "You are not in the same dimension as your maid. The maid is in the %s dimension",
   "message.touhou_little_maid_eleven.servant_bell.no_result": "No maids were found",
   "message.touhou_little_maid_eleven.servant_bell.data_is_empty": "No maid has been marked",
+  "message.touhou_little_maid_eleven.portal.no_soul_spell": "No soul spell found. The maid stopped following and is waiting in place",
+  "message.touhou_little_maid_eleven.portal.maid_back_to_soul_spell": "The maid has returned to the soul spell",
   "message.touhou_little_maid_eleven.cchess.check": "Check",
   "message.touhou_little_maid_eleven.cchess.repeat": "Draw by Repetition!",
   "message.touhou_little_maid_eleven.cchess.move_limit": "Draw by 60-Move Rule!",

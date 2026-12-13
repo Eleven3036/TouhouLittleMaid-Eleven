@@ -4,7 +4,11 @@
 
 - Minecraft：**26.3**（Fabric）
 - Mod ID：`touhou_little_maid_eleven`
+- 当前版本：**3.0.1**
+- 交付文件名：`[车万女仆：Eleven]Touhou Little Maid：Eleven-26.3Fabric-3.0.1.jar`
 - 这是**非官方移植**，与原作者无关
+
+> 维护约定：本移植版的**每次更新与问题修复都要同步更新本 README**（版本号、交付文件名、功能说明、更新记录），并且**每次都要递增版本号**（`build.ps1` 的 `$modVersion`、`fabric.mod.json` 的 `version`、`TLMFabricMod` 中的版本字符串三处保持一致）。
 
 ## 前置依赖
 
@@ -22,7 +26,8 @@
 ## 安装
 
 1. 安装上述前置模组。
-2. 将构建产物或 Release 中的 `touhou-little-maid-eleven-*.jar` 放入 `.minecraft/mods/`。
+2. 将构建产物或 Release 中的 `[车万女仆：Eleven]Touhou Little Maid：Eleven-26.3Fabric-<版本号>.jar` 放入 `.minecraft/mods/`。
+   - 同一实例内只能保留一个本模组的 jar：旧命名（如 `touhou-little-maid-eleven-*.jar`）必须先删除，否则会因 Mod ID 重复导致启动失败。
 3. 首次启动后会生成 `config/touhou_little_maid_eleven-*.toml`。
 
 女仆模型包仍放在 `config/tlm_custom_pack/`（与原版 TLM 相同的格式）。
@@ -41,9 +46,36 @@
    ```powershell
    powershell -ExecutionPolicy Bypass -File .\build.ps1
    ```
-5. 构建产物输出到 `build/touhou-little-maid-26.3-port.jar`，并自动复制到实例的 `mods/touhou-little-maid-eleven-2.0.0.jar`。
+5. 构建产物输出到 `build/touhou-little-maid-26.3-port.jar`，并自动复制为
+   `mods/[车万女仆：Eleven]Touhou Little Maid：Eleven-26.3Fabric-3.0.1.jar`，
+   同时清理 `mods/` 下同模组的旧命名 jar。jar 名由 `build.ps1` 顶部的 `$modVersion` / `$modJarName` 控制，升级版本时只需改 `$modVersion`。
+
+> 注意：`build.ps1` 内含中文（交付文件名），必须保存为 **UTF-8 with BOM**；否则 PowerShell 5 会按 GBK 解析导致文件名乱码。Windows 文件名不允许半角冒号，因此模组名中的冒号写作全角「：」。
 
 `libs/` 下的第三方依赖 jar（注解处理器、MP3/Vorbis 解码等）已随仓库提供；运行时需要打包进 mod jar 的库由 `build.ps1` 自动处理。
+
+## 传送门与跨维度行为
+
+- **女仆不能穿越传送门**：女仆接触传送门时会在 16 格内随机瞬移离开，并获得 10 秒发光效果与传送门冷却（上游 TLM 的原始设计，用于避免女仆被误传送）。
+- **玩家通过传送门跨维度时**（真实跨维度才会触发，普通传送/同维度传送不触发）：
+  - 处于**跟随状态**的女仆会自动收进玩家身上的**空魂符**；
+  - 玩家身上没有空魂符时：提示「检测到身上无魂符，女仆已取消跟随并在原地等待」，女仆进入待命模式、原地等待（不坐下）；
+  - 之后玩家一旦取得空魂符，留在原地的女仆会在约 1 秒内自动收进魂符，并提示「女仆已回到魂符中」；
+  - 「等待魂符」状态写入女仆存档，退出重进依然有效（收进魂符时该标记会被清除，放出后不会被再次自动收走）。
+- 待命、已坐下、骑乘其它实体的女仆不受影响；被玩家抱着的女仆会先放下再处理。
+
+## 更新记录
+
+### 3.0.1（2026-12-13）
+
+- 调整：穿门时没有空魂符的女仆不再「原地坐下」，改为**取消跟随、原地等待**（待命模式，保持站立）；取得魂符后依旧自动收进魂符并提示。
+
+### 3.0.0（2026-12-13）
+
+- 版本号规范化：去掉末尾的 `port` 后缀（那只是「移植版」标识，不是语义化版本的一部分），改用 `主.次.修订` 形式，此后**每次更新/修复都会递增版本号**。`build.ps1`、`fabric.mod.json`、`TLMFabricMod` 三处版本号保持一致。
+- 修复：女仆被推入传送门时服务端崩溃。26.3 的 `LivingEntity.randomTeleport` 新增了 `TagKey<Block>` 避让标签参数，移植版为消除重载歧义传了 `null`，导致 `state.is(null)` 抛空指针。现改为传入 `BlockTags.DANGEROUS_FOR_TELEPORTATION`（火、熔岩、仙人掌、岩浆块等危险方块）。
+- 新增：玩家穿传送门跨维度时，跟随状态的女仆自动收进魂符；没有空魂符则提示 + 原地坐下取消跟随；取得魂符后自动收回并提示（详见上一节）。
+- 变更：交付 jar 更名为 `[车万女仆：Eleven]Touhou Little Maid：Eleven-26.3Fabric-<版本号>.jar`，构建脚本自动清理旧命名 jar。
 
 ## 目录说明
 
@@ -58,10 +90,11 @@
 
 ## 已知限制
 
-- 女仆 GUI 的「全局配置」按钮无效，请使用 Mod Menu 的配置入口。
-- Jade / Curios / Patchouli 等 NeoForge 联动为安全空实现。
+- 女仆 GUI 的两个侧边按钮均已生效：「任务手册」打开帕秋莉手册，「全局配置」打开 Cloth Config 配置界面（仍可从 Mod Menu 进入配置）。
+- Patchouli 联动为真实实现，现已自带 26.3 移植版手册（`mods/patchouli-26.3-fabric.jar`，源码见同级目录 `patchouli-26.3-src`）；Jade / Curios 等其余 NeoForge 联动仍为安全空实现。
 - 第三方 `@LittleMaidExtension` 注解扩展暂不生效。
 - 部分 Gecko 高级音频 / molang 函数 / 网络同步功能未实现。
+- 跨维度召回仍只支持「穿传送门自动收进魂符」这一条路径；喇叭（`ItemTrumpet`）与女仆铃（`ItemServantBell`）依旧只在同一维度内生效。
 
 ## 授权与致谢
 

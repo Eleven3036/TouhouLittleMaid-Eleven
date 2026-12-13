@@ -40,6 +40,12 @@ public class MaidTaskManager {
             return;
         }
         AttachmentCompat.setData(this.maid, TASK, oldTask.withTaskId(taskNewId));
+        // 切换为实际工作任务时自动取消"坐下待命"：
+        // 坐下状态会把 Brain 切到 RIDE_* 活动，工作任务的行为（包括索敌攻击）不会执行，
+        // 表现为切到攻击模式、给了武器也站着不动。必须在 refreshBrain 之前站起来。
+        if (task != TaskManager.getIdleTask() && this.maid.isMaidInSittingPose()) {
+            this.maid.setInSittingPose(false);
+        }
         if (this.maid.level() instanceof ServerLevel serverLevel) {
             this.maid.refreshBrain(serverLevel);
         }

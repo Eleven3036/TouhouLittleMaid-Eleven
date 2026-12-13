@@ -105,6 +105,10 @@ public class EntityMaid extends MaidManagerHost implements CrossbowAttackMob {
     private static final String BACKPACK_ID_TAG = "tlm_backpack_id";
     private static final String CONFIG_TAG = "tlm_config";
     private static final String TASK_DATA_TAG = "tlm_task_data";
+    /**
+     * 玩家穿传送门时因身上没有魂符而被留在原地、等待玩家取得魂符后再收走
+     */
+    private static final String WAITING_SOUL_SPELL_TAG = "tlm_waiting_soul_spell";
     private static final String DEFAULT_MODEL_ID = "touhou_little_maid_eleven:hakurei_reimu";
     private static final String DEFAULT_SOUND_PACK_ID = "touhou_little_maid_eleven";
     private static final String DEFAULT_BACKPACK_ID = "";
@@ -128,6 +132,10 @@ public class EntityMaid extends MaidManagerHost implements CrossbowAttackMob {
      * 用于女仆 GUI 界面内的效果的渲染
      */
     private List<SendEffectPackage.EffectData> effects = Lists.newArrayList();
+    /**
+     * 是否正在等待玩家取得魂符（穿传送门时因身上没有魂符被留下）
+     */
+    private boolean waitingSoulSpell = false;
 
     protected EntityMaid(EntityType<EntityMaid> type, Level world) {
         super(type, world);
@@ -456,6 +464,7 @@ public class EntityMaid extends MaidManagerHost implements CrossbowAttackMob {
         output.store(CONFIG_TAG, com.github.tartaricacid.touhoulittlemaid.entity.data.ConfigData.PERSIST_CODEC, this.configManager.tlmGetConfig());
         output.store(TASK_DATA_TAG, com.github.tartaricacid.touhoulittlemaid.entity.data.TaskData.CODEC,
                 net.neoforged.neoforge.attachment.AttachmentCompat.getData(this, com.github.tartaricacid.touhoulittlemaid.init.InitDataAttachment.TASK));
+        output.store(WAITING_SOUL_SPELL_TAG, Codec.BOOL, this.waitingSoulSpell);
         this.statsManager.save(output);
         this.itemManager.save(output);
         this.favorabilityManager.save(output);
@@ -488,6 +497,7 @@ public class EntityMaid extends MaidManagerHost implements CrossbowAttackMob {
         this.taskManager.read(input);
         this.killRecordManager.read(input);
         this.aiChatManager.read(input);
+        input.read(WAITING_SOUL_SPELL_TAG, Codec.BOOL).ifPresent(value -> this.waitingSoulSpell = value);
 
         // 因为原版的无敌状态不会自动同步，故需要在这里手动设置同步
         this.setSyncInvulnerable(this.isInvulnerable());
@@ -815,6 +825,14 @@ public class EntityMaid extends MaidManagerHost implements CrossbowAttackMob {
 
     public boolean hasFishingHook() {
         return this.fishing != null;
+    }
+
+    public boolean isWaitingSoulSpell() {
+        return this.waitingSoulSpell;
+    }
+
+    public void setWaitingSoulSpell(boolean waitingSoulSpell) {
+        this.waitingSoulSpell = waitingSoulSpell;
     }
 
     public void setEffects(List<SendEffectPackage.EffectData> effects) {

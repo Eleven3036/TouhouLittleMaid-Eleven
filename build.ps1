@@ -1,7 +1,7 @@
-$ErrorActionPreference = 'Stop'
+﻿$ErrorActionPreference = 'Stop'
 
 $proj    = (Get-Item -LiteralPath '.').FullName
-$inst    = Split-Path -Parent $proj
+$inst    = 'E:\MC\李芒果空岛26.3\.minecraft\versions\李芒果空岛LiMango Skyblock'
 $versions = Split-Path -Parent $inst
 $dotMc   = Split-Path -Parent $versions
 $build   = Join-Path $proj 'build'
@@ -12,6 +12,10 @@ $procDir = Join-Path $build 'processor'
 $genDir  = Join-Path $build 'generated-src'
 $javac   = 'C:\Program Files\Zulu\zulu-25\bin\javac.exe'
 $jarTool = 'C:\Program Files\Zulu\zulu-25\bin\jar.exe'
+$modVersion = '3.0.1'
+# 交付文件名规范：[车万女仆：Eleven]Touhou Little Maid：Eleven-26.3Fabric-<版本号>.jar
+# Windows 文件名不允许半角冒号，因此模组名中的冒号统一写作全角「：」
+$modJarName = '[车万女仆：Eleven]Touhou Little Maid：Eleven-26.3Fabric-' + $modVersion + '.jar'
 
 if (-not (Test-Path -LiteralPath $javac)) { throw "javac not found: $javac" }
 
@@ -71,6 +75,12 @@ if ($jeiJar) { $cpParts += $jeiJar }
 # openysm（可选编译依赖）：用于兼容 YSM 抱起动画
 $ysmJar = Get-ChildItem -LiteralPath (Join-Path $inst 'mods') -Filter 'openysm-*.jar' -File -ErrorAction SilentlyContinue | Select-Object -First 1
 if ($ysmJar) { $cpParts += $ysmJar.FullName }
+# Patchouli optional compile dependency: task book jump and altar multiblock
+$patchouliJar = Get-ChildItem -LiteralPath (Join-Path $inst 'mods') -Filter 'patchouli-*.jar' -File -ErrorAction SilentlyContinue | Select-Object -First 1
+if ($patchouliJar) { $cpParts += $patchouliJar.FullName }
+# Cloth Config optional compile dependency: maid GUI global config screen
+$clothJar = Get-ChildItem -LiteralPath (Join-Path $inst 'mods') -Filter 'cloth-config-*.jar' -File -ErrorAction SilentlyContinue | Select-Object -First 1
+if ($clothJar) { $cpParts += $clothJar.FullName }
 $libDir = Join-Path $proj 'libs'
 if (Test-Path -LiteralPath $libDir) {
     $cpParts += (Get-ChildItem -LiteralPath $libDir -Filter '*.jar' -File | Select-Object -ExpandProperty FullName)
@@ -100,18 +110,20 @@ if ($codegenFiles.Count -gt 0) {
 # ---------- Generate @EventBusSubscriber manifest ----------
 & (Join-Path $proj 'tools\gen_subscribers.ps1') | ForEach-Object { Write-Output $_ }
 
-# ---------- 排除目录 ----------
+# ---------- Excluded dirs ----------
+# compat is excluded except patchouli / cloth integration, which are compiled for real
 $excludePatterns = @(
     '\\gametest\\',
-    '\\debug\\',
-    '\\compat\\'
+    '\\debug\\'
 )
+$compatKeep = '\\compat\\(patchouli|cloth)\\'
 
 $sources = @()
 $sources += Get-ChildItem -LiteralPath (Join-Path $proj 'src') -Filter '*.java' -Recurse -File |
             Where-Object {
                 $p = $_.FullName
                 if ($p -match '\\datagen\\' -and $p -notmatch '\\datagen\\tag\\') { return $false }
+                if ($p -match '\\compat\\' -and $p -notmatch $compatKeep) { return $false }
                 -not ($excludePatterns | Where-Object { $p -match $_ })
             } |
             Select-Object -ExpandProperty FullName
@@ -220,13 +232,21 @@ if (Test-Path -LiteralPath $stageJar) { Remove-Item -LiteralPath $stageJar -Forc
 if ($LASTEXITCODE -ne 0) { throw "jar create failed with exit code $LASTEXITCODE" }
 
 $modsDir = Join-Path $inst 'mods'
-$modJar = Join-Path $modsDir 'touhou-little-maid-eleven-2.0.0.jar'
+$modJar = Join-Path $modsDir $modJarName
 # Do not replace the jar while the game is running: the live ZipFile handle becomes invalid (invalid LOC header)
 $running = Get-CimInstance Win32_Process -Filter "Name = 'javaw.exe' OR Name = 'java.exe'" -ErrorAction SilentlyContinue |
     Where-Object { $_.CommandLine -like '*LiMango*' }
 if ($running) {
     throw 'Game is running. Close it completely before building, otherwise replacing the jar corrupts the live ZipFile handle.'
 }
+# 清理同模组的旧命名 jar，避免同一个 mod id 被重复加载
+Get-ChildItem -LiteralPath $modsDir -Filter '*.jar' -File |
+    Where-Object {
+        $name = $_.Name
+        $name -ne $modJarName -and
+        ($name -like 'touhou-little-maid-eleven-*' -or ($name.StartsWith('[') -and $name -like '*Touhou Little Maid*'))
+    } |
+    ForEach-Object { Remove-Item -LiteralPath $_.FullName -Force }
 Copy-Item -LiteralPath $stageJar -Destination $modJar -Force
 Write-Output ("jar: " + $stageJar)
 Write-Output ("jar size: " + (Get-Item -LiteralPath $stageJar).Length)

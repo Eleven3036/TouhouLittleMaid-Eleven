@@ -4,15 +4,18 @@ import com.github.tartaricacid.touhoulittlemaid.TouhouLittleMaid;
 import com.github.tartaricacid.touhoulittlemaid.command.RootCommand;
 import com.github.tartaricacid.touhoulittlemaid.datapack.resources.KaomojiDataReloadListener;
 import com.github.tartaricacid.touhoulittlemaid.datapack.resources.SkillsDataReloadListener;
-import com.github.tartaricacid.touhoulittlemaid.event.EnterServerEvent;
 import com.github.tartaricacid.touhoulittlemaid.entity.passive.EntityMaid;
+import com.github.tartaricacid.touhoulittlemaid.event.maid.MaidPortalSoulHandler;
+import com.github.tartaricacid.touhoulittlemaid.init.InitRecipes;
 import com.github.tartaricacid.touhoulittlemaid.network.message.SyncBaublePackage;
 import com.github.tartaricacid.touhoulittlemaid.util.IdentifierUtil;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.player.UseItemCallback;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
+import net.fabricmc.fabric.api.recipe.v1.sync.RecipeSynchronization;
 import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
 import net.fabricmc.fabric.api.resource.SimpleSynchronousResourceReloadListener;
 import net.fabricmc.loader.api.FabricLoader;
@@ -98,6 +101,10 @@ public final class TLMFabricMod implements ModInitializer {
         post("FMLCommonSetupEvent", new FMLCommonSetupEvent());
         post("InterModEnqueueEvent", new InterModEnqueueEvent());
 
+        // 祭坛配方用的是自定义序列化器，Fabric 默认只同步已登记的序列化器，
+        // 不登记的话客户端拿不到祭坛配方（手册祭坛页面会显示空配方）
+        RecipeSynchronization.synchronizeRecipeSerializer(InitRecipes.ALTAR_RECIPE_SERIALIZER.get());
+
         // /tlm 命令（移植端没有 RegisterCommandsEvent，改用 Fabric 命令回调）
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) ->
                 RootCommand.register(dispatcher));
@@ -110,6 +117,9 @@ public final class TLMFabricMod implements ModInitializer {
             }
             return InteractionResult.PASS;
         });
+
+        // 玩家穿传送门后取得魂符时，自动把留在原地等待的女仆收回魂符
+        ServerTickEvents.END_SERVER_TICK.register(MaidPortalSoulHandler::tick);
 
         // 数据包资源重载：表情数据与女仆技能
         ResourceManagerHelper.get(PackType.SERVER_DATA).registerReloadListener(new SimpleSynchronousResourceReloadListener() {
@@ -135,10 +145,9 @@ public final class TLMFabricMod implements ModInitializer {
             }
         });
 
-        // 玩家进入世界：赠送魂符，并补发 NeoForge 的登录/加入世界事件
+        // 玩家进入世界：补发 NeoForge 的登录/加入世界事件（魂符由触发器统一发放，不再额外赠送）
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
             var player = handler.getPlayer();
-            EnterServerEvent.onPlayerJoin(player);
             NeoForge.EVENT_BUS.post(new PlayerEvent.PlayerLoggedInEvent(player));
             NeoForge.EVENT_BUS.post(new EntityJoinLevelEvent(player, player.level()));
             // 补发已加载女仆需要同步到客户端的饰品信息（对应 PlayerEvent.StartTracking）
@@ -211,7 +220,7 @@ public final class TLMFabricMod implements ModInitializer {
 
         @Override
         public String getVersion() {
-            return "2.0.0-port";
+            return "3.0.1";
         }
     }
 }

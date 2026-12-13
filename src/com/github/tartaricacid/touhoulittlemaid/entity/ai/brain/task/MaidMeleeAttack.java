@@ -32,7 +32,8 @@ public class MaidMeleeAttack {
                 && context.get(nearestVisibleLivingEntities).contains(target)
             ) {
                 lookTarget.set(new EntityTracker(target, true));
-                maid.swing(InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, true);
+                // 26.3 原版 Mob 的挥击入口：使用武器自带的 SwingAnimation，且不重置攻击蓄力
+                maid.swingForAttack(InteractionHand.MAIN_HAND);
                 maid.doHurtTarget(level, target);
                 double attackSpeed = maid.getAttributeValue(Attributes.ATTACK_SPEED);
                 if (attackSpeed > 0) {

@@ -12,6 +12,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RecipesReceivedEvent;
 
+import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 
@@ -23,5 +24,10 @@ public class ClientRecipeEvent {
     public static void onRecipeReceived(RecipesReceivedEvent event) {
         RecipeMap recipeMap = event.getRecipeMap();
         ALTAR_RECIPES = Lists.newArrayList(recipeMap.byType(InitRecipes.ALTAR_RECIPE.get()));
+    }
+
+    /** Fabric 侧配方同步入口：由 ClientRecipeSynchronizedEvent 调用。 */
+    public static void setAltarRecipes(Collection<RecipeHolder<AltarRecipe>> recipes) {
+        ALTAR_RECIPES = Lists.newArrayList(recipes);
     }
 }

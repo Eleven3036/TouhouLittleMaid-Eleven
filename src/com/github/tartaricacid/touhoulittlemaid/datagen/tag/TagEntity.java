@@ -69,6 +69,7 @@ public class TagEntity extends EntityTypeTagsProvider {
                 .add(optionalElement("create:seat"));
 
         tag(CARRYON_ENTITY_BLACKLIST)
+                .add(element("touhou_little_maid_eleven:maid"))
                 .add(element("touhou_little_maid_eleven:tombstone"))
                 .add(element("touhou_little_maid_eleven:sit"))
                 .add(element("touhou_little_maid_eleven:broom"));

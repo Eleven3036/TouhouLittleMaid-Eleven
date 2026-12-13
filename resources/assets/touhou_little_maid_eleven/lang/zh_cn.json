@@ -657,6 +657,8 @@
   "message.touhou_little_maid_eleven.servant_bell.not_same_dimension": "女仆和你不在同一维度，女仆在%s维度",
   "message.touhou_little_maid_eleven.servant_bell.no_result": "找不到女仆",
   "message.touhou_little_maid_eleven.servant_bell.data_is_empty": "这上面没有任何数据",
+  "message.touhou_little_maid_eleven.portal.no_soul_spell": "检测到身上无魂符，女仆已取消跟随并在原地等待",
+  "message.touhou_little_maid_eleven.portal.maid_back_to_soul_spell": "女仆已回到魂符中",
   "message.touhou_little_maid_eleven.cchess.check": "将军",
   "message.touhou_little_maid_eleven.cchess.repeat": "长打判和！",
   "message.touhou_little_maid_eleven.cchess.move_limit": "六十回合自然限着！",

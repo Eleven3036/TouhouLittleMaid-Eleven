@@ -2,8 +2,11 @@ package com.github.tartaricacid.touhoulittlemaid.fabric;
 
 import com.github.tartaricacid.touhoulittlemaid.client.download.ClientPackDownloadManager;
 import com.github.tartaricacid.touhoulittlemaid.client.event.AddInformationEvent;
+import com.github.tartaricacid.touhoulittlemaid.client.event.ClientRecipeEvent;
+import com.github.tartaricacid.touhoulittlemaid.init.InitRecipes;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
+import net.fabricmc.fabric.api.client.recipe.v1.sync.ClientRecipeSynchronizedEvent;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.AddClientReloadListenersEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
@@ -47,6 +50,14 @@ public final class TLMFabricClient implements ClientModInitializer {
         // 客户端模型包下载：必须在服务端配置加载后执行，因此只在进入世界时触发
         ClientPlayConnectionEvents.JOIN.register((handler, sender, client) ->
                 ClientPackDownloadManager.downloadClientPack());
+
+        // 祭坛配方同步：NeoForge 的 RecipesReceivedEvent 在 Fabric 侧不会触发，
+        // 这里接 Fabric 的配方同步事件，手册祭坛页面才能拿到配方
+        ClientRecipeSynchronizedEvent.EVENT.register((client, recipes) -> {
+            var altarRecipes = recipes.getAllOfType(InitRecipes.ALTAR_RECIPE.get());
+            ClientRecipeEvent.setAltarRecipes(altarRecipes);
+            LOGGER.info("[TLM] 已同步祭坛配方 {} 条", altarRecipes.size());
+        });
 
         LOGGER.info("[TLM] Fabric client bootstrap finished");
     }

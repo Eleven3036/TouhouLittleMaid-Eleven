@@ -2,14 +2,18 @@ package com.github.tartaricacid.touhoulittlemaid.mixin;
 
 import com.github.tartaricacid.touhoulittlemaid.entity.item.EntityBroom;
 import com.github.tartaricacid.touhoulittlemaid.entity.passive.EntityMaid;
+import com.github.tartaricacid.touhoulittlemaid.event.maid.MaidPortalSoulHandler;
 import com.github.tartaricacid.touhoulittlemaid.mixin.accessor.EntityAccessor;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.portal.TeleportTransition;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
@@ -60,6 +64,24 @@ public class EntityMixin {
     private void afterCollide(MoverType type, Vec3 movement, CallbackInfo ci) {
         if ((Object) this instanceof EntityBroom broom) {
             broom.inPhysicalCheck = false;
+        }
+    }
+
+    /**
+     * 玩家通过传送门跨维度前：跟随状态的女仆自动收进玩家身上的魂符，
+     * 没有空魂符则原地坐下并取消跟随。
+     */
+    @Inject(
+            method = "teleportToPortalDestination(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/level/portal/TeleportTransition;)V",
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lnet/minecraft/world/entity/Entity;teleport(Lnet/minecraft/world/level/portal/TeleportTransition;)Lnet/minecraft/world/entity/Entity;"
+            )
+    )
+    private void tlmStoreFollowingMaidsOnPortal(ServerLevel originLevel, TeleportTransition transition,
+                                                CallbackInfo ci) {
+        if ((Object) this instanceof ServerPlayer player && transition.newLevel() != originLevel) {
+            MaidPortalSoulHandler.onPlayerEnterPortal(player, originLevel);
         }
     }
 

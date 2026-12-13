@@ -167,13 +167,17 @@ public final class AnimationManager {
             if (maid.getSwingAnimation(0f) == 0 && event.getAnimatableEntity().getStateTracker().setEntityTickState(EntityTickStates.SWING)) {
                 event.getCodedController().indicateReload();
             }
+            // 用实际正在挥击的手选择动画：近战为 MAIN_HAND，副手攻击为 OFF_HAND。
+            // 注意不能用 isSwingingArms()，那是远程/三叉戟的抬臂标记，近战时为 false。
+            boolean offHand = maid.getCurrentSwing() != null
+                    && maid.getCurrentSwing().hand() == InteractionHand.OFF_HAND;
             var manager = event.getAnimatableEntity().getGeckoContainer().conditionManager();
-            ConditionalSwing conditionalSwing = (maid.isSwingingArms()) ? manager.swing : manager.swingOffhand;
+            ConditionalSwing conditionalSwing = offHand ? manager.swingOffhand : manager.swing;
             String name = conditionalSwing.doTest(maid);
             if (StringUtils.isNoneBlank(name)) {
                 return playAnimation(event, name, LoopType.PLAY_ONCE);
             }
-            String defaultSwing = (maid.isSwingingArms()) ? "swing_hand" : "swing_offhand";
+            String defaultSwing = offHand ? "swing_offhand" : "swing_hand";
             return playAnimation(event, defaultSwing, LoopType.PLAY_ONCE);
         }
         return PlayState.CONTINUE;
