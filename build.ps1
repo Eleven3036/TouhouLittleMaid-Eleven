@@ -251,3 +251,17 @@ Copy-Item -LiteralPath $stageJar -Destination $modJar -Force
 Write-Output ("jar: " + $stageJar)
 Write-Output ("jar size: " + (Get-Item -LiteralPath $stageJar).Length)
 Write-Output ("copied to: " + $modJar)
+
+# ---------- 成品归档：复制到成品目录，只保留最新版本 ----------
+$distDir = Join-Path (Split-Path -Parent $proj) '车万女仆：Eleven成品'
+[System.IO.Directory]::CreateDirectory("\\?\$distDir") | Out-Null
+Get-ChildItem -LiteralPath $distDir -Filter '*.jar' -File |
+    Where-Object {
+        $name = $_.Name
+        $name -ne $modJarName -and
+        ($name -like 'touhou-little-maid-eleven-*' -or ($name.StartsWith('[') -and $name -like '*Touhou Little Maid*'))
+    } |
+    ForEach-Object { Remove-Item -LiteralPath $_.FullName -Force }
+$distJar = Join-Path $distDir $modJarName
+Copy-Item -LiteralPath $stageJar -Destination $distJar -Force
+Write-Output ("dist: " + $distJar)
